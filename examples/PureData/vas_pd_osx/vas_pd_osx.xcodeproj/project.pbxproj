@@ -2166,7 +2166,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2211,7 +2211,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2256,7 +2256,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2302,7 +2302,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2349,7 +2349,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2398,7 +2398,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2445,7 +2445,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2492,7 +2492,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2540,7 +2540,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2590,7 +2590,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2637,7 +2637,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2685,7 +2685,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2734,7 +2734,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2784,7 +2784,7 @@
 					"$(PROJECT_DIR)/../../../libmysofa/build/src",
 				);
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2909,7 +2909,7 @@
 				INSTALL_PATH = /build;
 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/../../../libmysofa/build/src";
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,
@@ -2950,7 +2950,7 @@
 				INSTALL_PATH = /build;
 				LIBRARY_SEARCH_PATHS = "$(PROJECT_DIR)/../../../libmysofa/build/src";
 				ONLY_ACTIVE_ARCH = NO;
-				OTHER_CFLAGS = "-mfma";
+				"OTHER_CFLAGS[arch=x86_64]" = "-mfma";
 				OTHER_LDFLAGS = (
 					"-undefined",
 					dynamic_lookup,

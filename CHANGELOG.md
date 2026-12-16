@@ -73,6 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   Also bounds the path (fullpath is 512 bytes, `MAXPDSTRING` is 1000) and
   reports a missing file instead of passing a bad path down.
+
 - The Pd externals are now universal binaries (`arm64` + `x86_64`). Every target
   except `vas_partconv~` was pinned to Intel through
   `ARCHS = "$(ARCHS_STANDARD_64_BIT)"` together with
@@ -82,6 +83,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`$(ARCHS_STANDARD)` / `"x86_64 arm64"`). Xcode gives the `arm64` slice a
   deployment target of macOS 11.0 and leaves `x86_64` at 10.13, so Intel
   support is unaffected.
+
+  Every target also passed `-mfma` in `OTHER_CFLAGS`. That is an x86-only flag
+  (FMA3, Haswell and later) which current clang rejects for an `arm64` target.
+  The flag is now scoped to `OTHER_CFLAGS[arch=x86_64]` in all configurations;
+  `arm64` gets fused multiply-add from its base instruction set without any flag.
+  Universal build verified with Xcode 26.3, and all eight externals load in
+  Pd 0.57-0 running natively on `arm64` and under Rosetta as `x86_64`.
 
 ### Fixed
 
