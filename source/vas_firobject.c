@@ -442,6 +442,6 @@ void rwa_firobject_read2(rwa_firobject *x, t_symbol *s, float segmentSize, float
             vas_fir_setInitFlag((vas_fir *)engine);
         }
         else
-            error("Could not open %s", x->fullpath);
+            pd_error(x, "Could not open %s", x->fullpath);
     }
 }

@@ -10,6 +10,8 @@
 
 extern vas_fir_list IRs;
 
+#ifdef VAS_USE_LIBMYSOFA
+
 int vas_fir_read_sofa_0Degrees(char *fullpath, float *leftIR, float *rightIR)
 {
     int err = -1;
@@ -30,6 +32,7 @@ int vas_fir_read_sofa_0Degrees(char *fullpath, float *leftIR, float *rightIR)
 #endif
     return err;
 }
+#endif
 
 void vas_fir_read_singleImpulseFromFloatArray(vas_fir *x, char *name, float *left, float *right, float length, int segmentSize, int offset, int end)
 {
@@ -193,8 +196,11 @@ void vas_fir_read_impulseFromFile(vas_fir *x, char *fullpath, int segmentSize, i
         }
         else
         {
-#if defined(MAXMSPSDK) || defined(PUREDATA)
+#ifdef MAXMSPSDK
             error("Could not open %s", fullpath);
+#endif
+#ifdef PUREDATA
+            pd_error(0, "Could not open %s", fullpath);
 #endif
         }
     }
