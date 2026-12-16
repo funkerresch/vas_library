@@ -159,6 +159,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   erlier fixed txt branch. One more instance of the same pattern found later in
   `vas_fir_read_impulseFromFile`'s sofa branch, fixed the same way.
 
+  The last remaining instance, in the SOFA loader itself
+  (`vas_fir_readSofa_getMetaData`, reached by every `read` of a `.sofa` file),
+  is now `+ 1` as well. AddressSanitizer reported a one-byte
+  `heap-buffer-overflow` in its `strcpy` before the fix and is clean after it.
+  No `fullPath` allocation sized without the terminator is left in `source/`.
+
 - Engines now deregister from the shared `IRs` filter cache when they are freed.
   The file-based read path (`.txt` HRTF, `.sofa`) registers the loading engine
   in the global `vas_fir_list IRs` so later instances can share the filter, but
