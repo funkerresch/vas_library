@@ -9,6 +9,7 @@
 #include "string.h"
 #include <errno.h>
 #include <limits.h>
+#include <time.h>
 #ifdef __APPLE__
 #include <sys/sysctl.h> //TODO: this is not cross-compatible
 #endif

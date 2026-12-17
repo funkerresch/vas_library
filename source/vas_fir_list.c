@@ -50,7 +50,7 @@ vas_fir *vas_fir_list_find(vas_fir_list *x, const char *match)
     vas_fir_listNode *current = x->firstElement;
     while(current)
     {
-        if(current->data->metaData.fullPath != NULL)
+        if(current->data->metaData.fullPath != NULL && match != NULL)
         {
             if(!strcmp(current->data->metaData.fullPath, match))
                 return current->data;
@@ -66,11 +66,8 @@ vas_fir *vas_fir_list_find1(vas_fir_list *x, const char *match, int segmentSize,
     vas_fir_listNode *current = x->firstElement;
     while(current)
     {
-        if(current->data->metaData.fullPath != NULL)
+        if(current->data->metaData.fullPath != NULL && match != NULL)
         {
- #if defined(MAXMSPSDK) || defined(PUREDATA)
-            post("%s %s", match, current->data->metaData.fullPath);
-#endif
             if(!strcmp(current->data->metaData.fullPath, match)
                && current->data->metaData.segmentSize == segmentSize
                && current->data->metaData.filterOffset == offset
@@ -108,11 +105,11 @@ void vas_fir_list_removeNode1(vas_fir_list *x, vas_fir *match)
         if(current->data == match)
         {
            // post("Remove: %s", current->data->description.fullPath);
-            
+
             if(last != NULL)
                 last->next = current->next;
             else
-                x->firstElement = NULL;
+                x->firstElement = current->next;
             
             if(current->next == NULL)
                 x->lastElement = last;
@@ -136,14 +133,14 @@ void vas_fir_list_removeNode(vas_fir_list *x, const char *match)
     
     while(current)
     {
-        if(!strcmp(current->data->metaData.fullPath, match))
+        if(match && current->data->metaData.fullPath && !strcmp(current->data->metaData.fullPath, match))
         {
            // post("Remove: %s", current->data->description.fullPath);
-            
+
             if(last != NULL)
                 last->next = current->next;
             else
-                x->firstElement = NULL;
+                x->firstElement = current->next;
             
             if(current->next == NULL)
                 x->lastElement = last;

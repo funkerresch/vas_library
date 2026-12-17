@@ -15,17 +15,19 @@ void vas_pdmaxobject_getFloatArrayAndLength(t_symbol *arrayname, t_word **array,
 
     if (!(a = (t_garray *)pd_findbyclass(arrayname, garray_class)))
     {
-        if (*arrayname->s_name) post("vas_fir: %s: no such array");
+        if (*arrayname->s_name) post("vas_fir: %s: no such array", arrayname->s_name);
         *array = 0;
+        *length = 0;
     }
     else if (!garray_getfloatwords(a, length, array))
     {
-        post("bad template for vas_fir");
+        post("vas_fir: %s: bad template", arrayname->s_name);
         *array = 0;
+        *length = 0;
     }
     else
     {
-        post("Reading IRs from array %s", arrayname->s_name);
+        post("vas_fir: read %d samples from array %s", *length, arrayname->s_name);
     }
 }
 
@@ -38,7 +40,13 @@ void vas_pdmaxobject_set_mono_simple(vas_pdmaxobject *x, t_symbol *left, float s
     
     x->segmentSize = segmentSize;
     vas_pdmaxobject_getFloatArrayAndLength(left, &x->leftArray, &x->leftArrayLength);
-    
+
+    if(!x->leftArray || x->leftArrayLength <= 0)
+    {
+        post("vas_fir: set %s: missing or empty array, filter unchanged", left->s_name);
+        return;
+    }
+
     minLength = x->leftArrayLength;
 
     vas_fir_setMetaData_manually1((vas_fir *)engine, minLength, segmentSize, VAS_IR_DIRECTIONFORMAT_SINGLE, 1, 1, VAS_IR_AUDIOFORMAT_STEREO, VAS_IR_LINEFORMAT_IR, 0, 0);
@@ -67,7 +75,14 @@ void vas_pdmaxobject_set1(vas_pdmaxobject *x, t_symbol *left, t_symbol *right, f
     x->segmentSize = segmentSize;
     vas_pdmaxobject_getFloatArrayAndLength(left, &x->leftArray, &x->leftArrayLength);
     vas_pdmaxobject_getFloatArrayAndLength(right, &x->rightArray, &x->rightArrayLength);
-    
+
+    if(!x->leftArray || !x->rightArray || x->leftArrayLength <= 0 || x->rightArrayLength <= 0)
+    {
+        post("vas_fir: set %s %s: missing or empty array, filter unchanged",
+            left->s_name, right->s_name);
+        return;
+    }
+
     maxLength = x->leftArrayLength;
     if(x->rightArrayLength > maxLength)
         maxLength = x->rightArrayLength;
@@ -178,7 +193,16 @@ void vas_pdmaxobject_setAndInterpolateBetweenIndexes1(vas_pdmaxobject *x, t_symb
 
         vas_pdmaxobject_getFloatArrayAndLength(argv[i].a_w.w_symbol, &x->leftArray, &x->leftArrayLength);
         vas_pdmaxobject_getFloatArrayAndLength(argv[i+2].a_w.w_symbol, &x->rightArray, &x->rightArrayLength);
-          
+
+        if(!x->leftArray || !x->rightArray)
+        {
+            post("vas_fir: missing array, filter unchanged");
+            vas_mem_free(startIr);
+            vas_mem_free(endIr);
+            vas_mem_free(finalIr);
+            return;
+        }
+
         maxLengthLeft = fmin(x->leftArrayLength, filterLength);
         for (int i=0;i<maxLengthLeft;i++)
         {
@@ -226,7 +250,7 @@ void vas_pdmaxobject_read(vas_pdmaxobject *x, t_symbol *s, float segmentSize, fl
     if(sys_getdspstate())
 #endif
     {
-        post("Turn off DSP before loading new IRs");
+        post("vas_fir: turn off DSP before loading new IRs");
         return;
     }
     const char *filename = s->s_name;
@@ -237,20 +261,37 @@ void vas_pdmaxobject_read(vas_pdmaxobject *x, t_symbol *s, float segmentSize, fl
     
     if(engine->left->filter->referenceCounter > 1)
     {
-        post("Another instance is referencing this filter.");
+        post("vas_fir: another instance references this filter, not reloading");
         return;
     }
 
 #ifdef PUREDATA
-    unsigned long length = strlen(x->canvasDirectory);
-    if(x->canvasDirectory[length-1] == '/')
-        sprintf(x->fullpath, "%s%s", x->canvasDirectory, filename);
-    else
-        sprintf(x->fullpath, "%s/%s", x->canvasDirectory, filename);
+    /* Resolve the IR the way Pd resolves any file: an absolute path as given,
+       then the directory of the patch holding the object, then the global search
+       path. Concatenating the canvas directory unconditionally (as this did) means
+       a shared IR set has to be copied next to every patch that loads it - for the
+       FABIAN HRTFs that is 38 MB per copy. Hosts add their resource directory with
+       libpd_add_to_search_path() to make it resolvable from anywhere. */
+    char dirbuf[MAXPDSTRING], *nameptr;
+    int fd = open_via_path(x->canvasDirectory, filename, "",
+                           dirbuf, &nameptr, MAXPDSTRING, 0);
+    if(fd < 0)
+    {
+        pd_error(x, "Could not find %s (looked in %s and in the Pd search path)",
+                 filename, x->canvasDirectory);
+        return;
+    }
+    sys_close(fd);
+
+    if(snprintf(x->fullpath, sizeof(x->fullpath), "%s/%s", dirbuf, nameptr)
+       >= (int)sizeof(x->fullpath))
+    {
+        pd_error(x, "Path to %s is too long", filename);
+        return;
+    }
 #else
     vas_maxObjectUtilities_openFile1(s, x->fullpath);
 #endif
-    post("IR Path: %s", x->fullpath);
     
     vas_fir_read_impulseFromFile(x->convolutionEngine, x->fullpath, segmentSize, offset, end);
 }
